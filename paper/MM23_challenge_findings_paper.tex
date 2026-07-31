@@ -68,6 +68,13 @@
   \href{https://github.com/marijnheule/matrix-challenges/commit/150b2e2f519fa9896ad6dbb5103d886aa009f872}%
        {\texttt{150b2e2f}}%
 }
+\newcommand{\artifactrepository}{%
+  \url{https://github.com/palladin/sat-challenges}%
+}
+\newcommand{\artifactrevision}{%
+  \href{https://github.com/palladin/sat-challenges/tree/41d912dcb1bcb3cde4ecfb70ffe4a4eb265b4027}%
+       {\texttt{41d912dc}}%
+}
 \newcommand{\hashlines}[2]{%
   \shortstack[l]{\texttt{#1}\\[-0.15em]\texttt{#2}}%
 }
@@ -126,6 +133,10 @@ approximately nine seconds on the reported test host.
 \noindent\textbf{Keywords:} matrix multiplication; tensor rank; Boolean
 Brent equations; SAT certificates; local search; tensor symmetries; finite
 fields.
+
+\medskip
+\noindent\textbf{Artifact repository:} \artifactrepository\
+(version-1.0 snapshot \artifactrevision).
 
 \begin{tcolorbox}[
   enhanced,
@@ -328,9 +339,10 @@ intentionally independent of the semantic tensor code and of the first
 DIMACS parser.
 
 \begin{proposition}[Certificate criterion]
-For each instance in the accompanying artifact, the emitted \model\ file is
-a total assignment of variables \(1,\ldots,26{,}541\) and satisfies every
-clause of the corresponding original CNF.
+For each instance in the companion artifact repository
+(Section~\ref{sec:artifacts}), the emitted \model\ file is a total assignment
+of variables \(1,\ldots,26{,}541\) and satisfies every clause of the
+corresponding original CNF.
 \end{proposition}
 
 \begin{proof}
@@ -717,18 +729,27 @@ measurements include Numba compilation, CNF parsing, semantic construction,
 propagation, complete clause evaluation, and file output. They are intended
 as reproducibility data rather than a comparative performance benchmark.
 
-\subsection{Artifacts and hashes}
+\subsection{Artifact availability and hashes}
+\label{sec:artifacts}
 
-The accompanying files are:
+The code, complete DIMACS models, paper source, and supporting decompositions
+are publicly available in the companion artifact repository
+\citep{palladinos2026artifacts}: \artifactrepository. The version-1.0
+artifact used for this paper is fixed by revision \artifactrevision. Its
+principal files are:
 \begin{itemize}
   \item \texttt{mm23\_all\_reproduce.py}: the end-to-end reproducer;
   \item \texttt{mm23\_complete\_reproduction/}: 21 \model\
-        certificates and 21 human-readable \texttt{.md} decompositions.
+        certificates and 21 human-readable \texttt{.md} decompositions;
+  \item \texttt{paper/}: the editable \LaTeX\ source, references, and compiled
+        paper.
 \end{itemize}
 For each CNF, the reproducer emits a \model\ certificate and a structured
 \texttt{.terms.json} decomposition; it also emits \texttt{manifest.json},
 containing per-instance dimensions, semantic statistics, CNF hashes, and
-model hashes. The distributed \texttt{.md} files are human-readable
+model hashes. The generated \texttt{.terms.json} files and
+\texttt{manifest.json} are written to the selected output directory and are
+not checked in. The distributed \texttt{.md} files are human-readable
 presentations of the same 23 mask triples, not additional reproducer output.
 The SHA-256 digest of the accompanying reproducer is
 \begin{center}
@@ -972,8 +993,8 @@ recorded in the script-generated manifest.
 \section{Complete model SHA-256 digests}
 \label{app:hashes}
 
-The following hashes identify the exact total assignments distributed with
-this paper.
+The following hashes identify the exact total assignments distributed in the
+companion artifact repository.
 
 \begin{center}
 \footnotesize
@@ -1122,6 +1143,15 @@ Erik M{\aa}rtensson, Paul Stankovski Wagner, and Joshua Stapleton.
 \newblock \emph{arXiv preprint arXiv:2601.05272}, 2026.
 \newblock \href{https://doi.org/10.48550/arXiv.2601.05272}
   {doi:10.48550/arXiv.2601.05272}.
+
+\bibitem[Palladinos(2026)]{palladinos2026artifacts}
+Nick Palladinos.
+\newblock SAT certificates for the matrix-multiplication challenges over
+  \(\F_2\): Reproducibility artifact.
+\newblock GitHub repository, 2026.
+\newblock URL \url{https://github.com/palladin/sat-challenges}.
+  Accessed 31 July 2026; archived revision
+  \texttt{41d912dcb1bcb3cde4ecfb70ffe4a4eb265b4027}.
 
 \bibitem[Tseitin(1983)]{tseitin1983}
 Grigori S. Tseitin.
